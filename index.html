@@ -2,82 +2,1283 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le train de Julien — French with Cédric</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le train de Julien — French with Cédric (FLE B2)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
   <style>
-    :root{--cream:#FCEED4;--grey:#A8A8A8;--blue:#1E3A8A;--red:#D83A38;--ink:#151515;--white:#fffdf8;--green:#187a50;--soft-blue:#e7edff;--soft-red:#ffe8e6}
-    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:#1F2937;font-family:Inter,Arial,"Helvetica Neue",sans-serif;line-height:1.5}
-    header{background:#fff;border-bottom:2px solid var(--grey);box-shadow:0 2px 7px rgba(0,0,0,.08);position:sticky;top:0;z-index:10}.header-top{max-width:1150px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand-line{display:flex;align-items:center;gap:9px}.brand{font-size:clamp(1.25rem,3vw,1.55rem);line-height:1.1;margin:0;font-weight:900;color:var(--red);letter-spacing:-.03em}.level{background:var(--blue);color:#fff;border:1px solid #142a68;padding:1px 8px;border-radius:5px;font-size:.73rem;font-weight:800}.sub{margin:4px 0 0;color:#6b7280;font-size:.78rem;font-weight:600}.eyebrow{display:none}
-    main{max-width:1150px;margin:0 auto;padding:26px 18px 55px}.progress-wrap{background:var(--cream);border:1px solid var(--grey);border-radius:12px;padding:10px 14px;box-shadow:none;min-width:250px}.stats{display:flex;justify-content:space-between;gap:14px;font-size:.88rem;font-weight:800}.bar{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;width:0;background:var(--blue);transition:width .35s ease}
-    .tabs{max-width:1150px;margin:0 auto;padding:0 20px 10px;display:flex;overflow-x:auto;gap:8px}.tab{cursor:pointer;border:1px solid var(--grey);border-radius:12px;padding:9px 13px;background:#f3f4f6;color:#374151;font-weight:800;font-size:.85rem;white-space:nowrap;display:flex;align-items:center;gap:8px}.tab .icon{padding:4px 6px;border-radius:7px;background:#e5e7eb;color:var(--blue);font-size:1rem}.tab.active,.button{background:var(--blue);color:#fff;border-color:var(--blue)}.tab.active .icon{color:#fff;background:rgba(255,255,255,.2)}.tab:focus-visible,.button:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-    .panel{display:none}.panel.active{display:block;animation:appear .25s ease}@keyframes appear{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}
-    .card{background:#fff;border:2px solid var(--grey);border-radius:12px;padding:clamp(18px,4vw,30px);box-shadow:0 4px 6px -1px rgba(0,0,0,.05);margin-bottom:20px}.card h2{color:var(--red);margin:0 0 10px;font-size:clamp(1.4rem,3vw,1.9rem)}.card h3{color:var(--blue);margin:20px 0 8px}.video{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;background:#000}.youtube-link{display:inline-block;margin-top:14px;color:var(--blue);font-weight:800}.note{background:var(--soft-blue);border-left:5px solid var(--blue);padding:12px 14px;border-radius:7px;margin:14px 0}
-    .question-number{font-weight:900;color:var(--blue);margin:0 0 7px}.question-text{font-size:1.15rem;font-weight:800;margin:0 0 15px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;border:2px solid #d1c9ba;background:#fff;padding:13px 15px;border-radius:10px;cursor:pointer;font:inherit;font-weight:700}.answer:hover:not(:disabled){border-color:var(--blue);background:var(--soft-blue)}.answer.correct{border-color:var(--green);background:#e6f6ed}.answer.wrong{border-color:var(--red);background:var(--soft-red)}.feedback{font-weight:800;margin:14px 0 0;min-height:26px}.feedback.good{color:var(--green)}.feedback.bad{color:#a71620}.button{border:0;border-radius:9px;cursor:pointer;padding:12px 16px;font:inherit;font-weight:800;margin-top:16px}.button[disabled]{opacity:.5;cursor:not-allowed}.button.secondary{background:#555}.button.red{background:var(--red)}
-    .game-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.subtabs{display:flex;gap:7px;flex-wrap:wrap}.subtab{border:1px solid var(--grey);background:#f3f4f6;border-radius:8px;padding:8px 10px;color:#374151;font-weight:800;cursor:pointer}.subtab.active{background:var(--blue);border-color:var(--blue);color:white}.subpanel{display:none}.subpanel.active{display:block}.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.match-item{border:1px solid #c8c0b2;border-radius:11px;padding:13px;background:#fff}.match-item strong{color:var(--blue);display:block;margin-bottom:7px}.match-item select{width:100%;padding:9px;border:1px solid var(--grey);border-radius:7px;font:inherit;background:#fff}.match-item.ok{border:2px solid var(--green);background:#e6f6ed}.match-item.no{border:2px solid var(--red);background:var(--soft-red)}
-    .fill{border:1px solid #d2cabd;border-radius:11px;padding:14px;margin:10px 0;background:#fff;font-weight:700}.fill select{font:inherit;padding:5px;border:1px solid var(--blue);border-radius:5px;background:#fff;max-width:100%}.word-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px}.word{border-left:5px solid var(--red);background:#fff;padding:12px;border-radius:7px;position:relative}.word b{display:block;color:var(--blue);padding-right:38px}.speak{position:absolute;right:8px;top:8px;border:0;border-radius:50%;width:31px;height:31px;background:var(--blue);color:#fff;cursor:pointer;font-size:1rem}.speak:hover{background:var(--red)}
-    .rank-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.rank-row input{padding:11px;border:1px solid var(--grey);border-radius:8px;font:inherit;min-width:190px}.ranking{padding-left:25px}.ranking li{padding:5px 0;border-bottom:1px solid #e0d7c7}.debate{counter-reset:q;padding-left:0;list-style:none}.debate li{counter-increment:q;background:var(--white);border-left:5px solid var(--blue);border-radius:7px;padding:14px;margin:10px 0;font-weight:700}.debate li::before{content:counter(q) ". ";color:var(--red);font-weight:900}footer{text-align:center;background:var(--ink);color:#fff;padding:20px;font-size:.9rem}
-    @media(max-width:630px){.header-top{padding:12px 14px;align-items:flex-start;flex-direction:column}.progress-wrap{width:100%}.tabs{padding:0 14px 10px}.tab{min-height:46px}.stats{font-size:.82rem}.card{padding:18px}.rank-row input{min-width:0;flex:1}}
+    :root {
+      /* Palette demandée par l'utilisateur */
+      --blue: #1B3A5C;        /* Couleur principale 1 */
+      --red: #D85A30;         /* Couleur principale 2 (Rouge/Terracotta) */
+      --grey: #8C9A8B;        /* Couleur principale 3 (Sauge/Gris) */
+      --cream: #F7F3EC;       /* Couleur secondaire 1 (Fond crème) */
+      --ink: #102338;         /* Couleur secondaire 2 (Texte foncé) */
+      
+      /* Couleurs fonctionnelles dérivées */
+      --white: #FFFFFF;
+      --soft-blue: #EBF1F7;
+      --soft-red: #FDF0EC;
+      --soft-green: #E8F1E9;
+      --green: #2E7D32;
+      --highlight-bg: #FFE2B8;
+      --highlight-border: #D85A30;
+      --card-shadow: 0 4px 12px rgba(16, 35, 56, 0.08);
+      --card-shadow-hover: 0 8px 20px rgba(16, 35, 56, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 2px solid var(--grey);
+      box-shadow: 0 2px 10px rgba(16, 35, 56, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: clamp(1.3rem, 3vw, 1.65rem);
+      line-height: 1.1;
+      margin: 0;
+      font-weight: 900;
+      color: var(--red);
+      letter-spacing: -0.03em;
+    }
+
+    .level {
+      background: var(--blue);
+      color: var(--white);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .sub {
+      margin: 4px 0 0;
+      color: var(--grey);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      background: var(--cream);
+      border: 1px solid var(--grey);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 240px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .bar {
+      height: 10px;
+      background: #E2E8E0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      transition: width 0.4s ease;
+    }
+
+    .tabs-container {
+      background: #EFE9DF;
+      border-bottom: 1px solid rgba(140, 154, 139, 0.4);
+    }
+
+    .tabs {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      cursor: pointer;
+      border: 1.5px solid var(--grey);
+      border-radius: 12px;
+      padding: 10px 16px;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .tab:hover {
+      border-color: var(--blue);
+      background: var(--soft-blue);
+      transform: translateY(-1px);
+    }
+
+    /* Harmonisation des icônes d'onglets avec la nouvelle palette */
+    .tab .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      transition: all 0.2s ease;
+    }
+
+    /* Couleurs distinctes et harmonieuses par onglet */
+    .tab[data-panel="video"] .icon { background: rgba(27, 58, 92, 0.12); color: var(--blue); }
+    .tab[data-panel="dialogue"] .icon { background: rgba(216, 90, 48, 0.15); color: var(--red); }
+    .tab[data-panel="quiz"] .icon { background: rgba(140, 154, 139, 0.25); color: #4A5A49; }
+    .tab[data-panel="games"] .icon { background: rgba(27, 58, 92, 0.12); color: var(--blue); }
+    .tab[data-panel="debate"] .icon { background: rgba(216, 90, 48, 0.15); color: var(--red); }
+
+    .tab.active {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+      box-shadow: 0 4px 10px rgba(27, 58, 92, 0.25);
+    }
+
+    .tab.active .icon {
+      background: rgba(255, 255, 255, 0.25) !important;
+      color: var(--white) !important;
+    }
+
+    .tab:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: appear 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border: 2px solid var(--grey);
+      border-radius: 14px;
+      padding: clamp(20px, 4vw, 32px);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      color: var(--red);
+      margin: 0 0 12px;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 800;
+    }
+
+    .card h3 {
+      color: var(--blue);
+      margin: 22px 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .video {
+      aspect-ratio: 16/9;
+      width: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .youtube-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: none;
+      padding: 8px 14px;
+      background: var(--soft-blue);
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .youtube-link:hover {
+      background: #d8e4f0;
+      text-decoration: underline;
+    }
+
+    .note {
+      background: var(--soft-blue);
+      border-left: 5px solid var(--blue);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    .dialogue-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--cream);
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--grey);
+      margin-bottom: 20px;
+    }
+
+    .dialogue-toolbar-text {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .highlight-toggle-btn {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(216, 90, 48, 0.3);
+      font-family: inherit;
+    }
+
+    .highlight-toggle-btn:hover {
+      background: #c24d26;
+      transform: translateY(-1px);
+    }
+
+    .highlight-toggle-btn.active-highlight {
+      background: var(--blue);
+      box-shadow: 0 2px 6px rgba(27, 58, 92, 0.3);
+    }
+
+    .transcript-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .speaker-block {
+      background: var(--white);
+      border: 1px solid rgba(140, 154, 139, 0.4);
+      border-radius: 12px;
+      padding: 16px 20px;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+
+    .speaker-block.julien {
+      border-left: 5px solid var(--red);
+      background: #FFFDFB;
+    }
+
+    .speaker-block.journaliste {
+      border-left: 5px solid var(--blue);
+      background: #FAFCFE;
+    }
+
+    .speaker-tag {
+      display: inline-block;
+      font-weight: 900;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .speaker-block.julien .speaker-tag {
+      background: var(--soft-red);
+      color: var(--red);
+    }
+
+    .speaker-block.journaliste .speaker-tag {
+      background: var(--soft-blue);
+      color: var(--blue);
+    }
+
+    .transcript-text {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* Style des mots surlignés du lexique */
+    mark.lexicon-term {
+      background-color: var(--highlight-bg);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border-bottom: 2px solid var(--highlight-border);
+      cursor: help;
+      position: relative;
+      transition: background-color 0.2s ease;
+    }
+
+    mark.lexicon-term:hover {
+      background-color: #fcd34d;
+    }
+
+    .question-number {
+      font-weight: 900;
+      color: var(--blue);
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    .answers {
+      display: grid;
+      gap: 10px;
+    }
+
+    .answer {
+      width: 100%;
+      text-align: left;
+      border: 2px solid #D9DDD6;
+      background: var(--white);
+      padding: 13px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      color: var(--ink);
+    }
+
+    .answer:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--soft-blue);
+    }
+
+    .answer.correct {
+      border-color: var(--green);
+      background: var(--soft-green);
+      color: #1b4d1e;
+      font-weight: 700;
+    }
+
+    .answer.wrong {
+      border-color: var(--red);
+      background: var(--soft-red);
+      color: #8c2e11;
+    }
+
+    .feedback {
+      font-weight: 800;
+      margin: 14px 0 0;
+      min-height: 26px;
+      font-size: 0.95rem;
+    }
+
+    .feedback.good {
+      color: var(--green);
+    }
+
+    .feedback.bad {
+      color: var(--red);
+    }
+
+    .button {
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 800;
+      margin-top: 16px;
+      background: var(--blue);
+      color: var(--white);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .button:hover:not([disabled]) {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .button[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .button.secondary {
+      background: var(--grey);
+    }
+
+    .button.red {
+      background: var(--red);
+    }
+
+    .game-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subtab {
+      border: 1px solid var(--grey);
+      background: #EDF0EB;
+      border-radius: 9px;
+      padding: 9px 14px;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .subtab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+
+    .subpanel {
+      display: none;
+    }
+
+    .subpanel.active {
+      display: block;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .match-item {
+      border: 1.5px solid var(--grey);
+      border-radius: 12px;
+      padding: 15px;
+      background: var(--white);
+      transition: all 0.2s ease;
+    }
+
+    .match-item strong {
+      color: var(--blue);
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .match-item select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--grey);
+      border-radius: 8px;
+      font: inherit;
+      background: var(--white);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .match-item.ok {
+      border: 2px solid var(--green);
+      background: var(--soft-green);
+    }
+
+    .match-item.no {
+      border: 2px solid var(--red);
+      background: var(--soft-red);
+    }
+
+    .fill {
+      border: 1.5px solid var(--grey);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+      background: var(--white);
+      font-weight: 600;
+      line-height: 1.8;
+    }
+
+    .fill select {
+      font: inherit;
+      padding: 6px 10px;
+      border: 1.5px solid var(--blue);
+      border-radius: 6px;
+      background: var(--white);
+      max-width: 100%;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+    }
+
+    .fill.ok {
+      border-color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .fill.no {
+      border-color: var(--red);
+      background: var(--soft-red);
+    }
+
+    .word-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .word {
+      border-left: 5px solid var(--red);
+      background: var(--white);
+      padding: 14px;
+      border-radius: 8px;
+      position: relative;
+      border-top: 1px solid rgba(140, 154, 139, 0.3);
+      border-right: 1px solid rgba(140, 154, 139, 0.3);
+      border-bottom: 1px solid rgba(140, 154, 139, 0.3);
+    }
+
+    .word b {
+      display: block;
+      color: var(--blue);
+      padding-right: 38px;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .speak {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      border: 0;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      background: var(--blue);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .speak:hover {
+      background: var(--red);
+    }
+
+    .rank-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .rank-row input {
+      padding: 11px 14px;
+      border: 1.5px solid var(--grey);
+      border-radius: 8px;
+      font: inherit;
+      min-width: 200px;
+    }
+
+    .ranking {
+      padding-left: 25px;
+      margin-top: 15px;
+    }
+
+    .ranking li {
+      padding: 6px 0;
+      border-bottom: 1px solid #D9DDD6;
+    }
+
+    .debate {
+      counter-reset: q;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .debate li {
+      counter-increment: q;
+      background: var(--white);
+      border-left: 5px solid var(--red);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 12px 0;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(16,35,56,0.04);
+    }
+
+    .debate li::before {
+      content: counter(q) ". ";
+      color: var(--blue);
+      font-weight: 900;
+      margin-right: 4px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      background: var(--ink);
+      color: var(--white);
+      padding: 20px max(5%, 20px);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-top: 3px solid var(--red);
+      margin-top: auto;
+    }
+
+    .footer-left {
+      text-align: left;
+    }
+
+    .footer-right {
+      text-align: right;
+      color: var(--grey);
+      font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+      .header-top {
+        padding: 12px 14px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .progress-wrap {
+        width: 100%;
+      }
+      .tabs {
+        padding: 8px 14px;
+      }
+      .tab {
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 0.82rem;
+      }
+      .card {
+        padding: 18px;
+      }
+      .rank-row input {
+        min-width: 0;
+        flex: 1;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+      }
+      .footer-left, .footer-right {
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
-<header><div class="header-top"><div><div class="brand-line"><h1 class="brand">French with Cédric</h1><span class="level">A2-B1</span></div><p class="sub">Je comprends une vidéo : Julien a reçu une amende de la SNCF</p></div><section class="progress-wrap" aria-label="Progression"><div class="stats"><span id="score">⭐ 0 XP</span><span id="progressText">0 / 31</span></div><div class="bar"><span id="progressBar"></span></div></section></div>
-  <nav class="tabs" aria-label="Navigation de l'activité"><button class="tab active" data-panel="video"><span class="icon" aria-hidden="true">▸</span>1. Vidéo</button><button class="tab" data-panel="quiz"><span class="icon" aria-hidden="true">⌕</span>2. Questionnaire</button><button class="tab" data-panel="games"><span class="icon" aria-hidden="true">◆</span>3. Jeux &amp; vocabulaire</button><button class="tab" data-panel="debate"><span class="icon" aria-hidden="true">▤</span>4. Aller plus loin</button></nav></header>
-<main>
-  <section id="video" class="panel active"><div class="card"><h2>▶ Reportage : l'histoire de Julien dans le train</h2><p>Regarde attentivement la vidéo. Prends des notes sur le billet, l'amende et la réaction de Julien.</p><iframe class="video" src="https://www.youtube.com/embed/Fa3HzWMLiQE?rel=0&amp;modestbranding=1" title="La mésaventure de Julien dans le train" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="youtube-link" target="_blank" rel="noopener" href="https://youtu.be/Fa3HzWMLiQE?si=7m6zS6FE1mp1BnsK">🔗 Ouvrir la vidéo directement sur YouTube ↗</a></div></section>
-  <section id="quiz" class="panel"><div class="card"><div class="game-head"><div><h2>❓ Questionnaire de compréhension</h2><p>10 questions sont sélectionnées parmi la banque de 20. Réponds à toutes les questions pour gagner des XP.</p></div><button id="newQuestions" class="button">🔄 Nouvelle série</button></div><p class="note">Toutes les questions de la série sont visibles. Le feedback apparaît juste après chaque réponse.</p><div id="quizBox"></div></div></section>
-  <section id="games" class="panel">
-    <div class="card"><div class="game-head"><div><h2>🎮 Espace jeux</h2><p>Choisis une activité pour valider ton vocabulaire.</p></div><div class="subtabs"><button class="subtab active" data-game="match">1. Définitions</button><button class="subtab" data-game="fill">2. Phrases</button><button class="subtab" data-game="audio">3. Révisions</button></div></div></div>
-    <div id="match" class="subpanel active"><div class="card"><h2>Jeu 1 — Le mot correct</h2><p>Lis la définition, puis choisis le mot correct dans la liste.</p><div id="matching" class="game-grid"></div><button id="checkMatch" class="button">Vérifier mes réponses</button><p id="matchFeedback" class="feedback"></p></div></div>
-    <div id="fill" class="subpanel"><div class="card"><h2>Jeu 2 — Le mot juste</h2><p>Complète chaque phrase avec le bon mot.</p><div id="fills"></div><button id="checkFills" class="button">Vérifier mes phrases</button><p id="fillFeedback" class="feedback"></p></div></div>
-    <div id="audio" class="subpanel"><div class="card"><h2>Jeu 3 — Le dictionnaire sonore</h2><p>Appuie sur 🔊 pour écouter chaque mot. Lis les définitions et répète à voix haute !</p><div id="words" class="word-list"></div></div><div class="card"><h2>Classement de la mission</h2><p>À la fin des jeux, ajoute ton prénom pour enregistrer ton score sur cet appareil.</p><div class="rank-row"><input id="playerName" maxlength="24" placeholder="Ton prénom"><button id="saveScore" class="button">Ajouter au classement</button></div><ol id="ranking" class="ranking"></ol></div></div>
-  </section>
-  <section id="debate" class="panel"><div class="card"><h2>Activité d'expression &amp; réflexion</h2><p class="note">Réponds aux questions dans les commentaires pour nous partager ton expérience !</p><ol class="debate"><li>Qu'est-ce que tu penses de l'anecdote de Julien ? A-t-il mal agi ? Pourquoi ?</li><li>Selon toi, la sanction est-elle sévère ? Explique ton opinion.</li><li>Et toi, est-ce que tu as déjà eu une amende dans un transport en commun ? Explique ta réponse.</li><li>Selon toi, doit-on toujours sanctionner les personnes qui fraudent ? Pourquoi ?</li><li>Et dans ton pays, comment ça se passe avec les fraudeurs ? Y a-t-il des sanctions ?</li></ol></div></section>
-</main>
-<footer>© French with Cédric — Activité FLE</footer>
-<script>
-const quizBank=[
-['Julien trouve que la décision de la SNCF est juste.',['Vrai','Faux'],1,'Il trouve cette décision totalement injuste.'],
-['Pourquoi Julien est-il mécontent au début de la vidéo ?',['Son train a eu beaucoup de retard.','Il a perdu son billet de train.','Il a reçu une amende à cause d’une différence de 10 centimes.'],2,'Il reçoit une amende à cause de 10 centimes de différence.'],
-['Julien prend très régulièrement le train.',['Vrai','Faux'],0,'Il fait environ 30 allers-retours par an depuis 9 ans.'],
-['D’où revenait Julien avec sa compagne ?',['Du bassin d’Arcachon.','De la ville de Lyon.','De la ville de Paris.'],0,'Ils revenaient du bassin d’Arcachon.'],
-['Pourquoi Julien est-il monté dans le train de 19h52 ?',['Parce que son train habituel était annulé.','Parce qu’il était en retard pour son rendez-vous.','Parce qu’il était arrivé en avance à la gare.'],2,'Il était arrivé en avance à la gare.'],
-['Le billet acheté par Julien coûtait 5 € et le train qu’il a pris coûtait 5,10 €.',['Vrai','Faux'],0,'Oui : 5 € pour le billet acheté contre 5,10 € pour le train emprunté.'],
-['Quelle a été la réaction de la contrôleuse dans le train ?',['Elle lui a offert un nouveau billet gratuit.','Elle a dit que le billet n’était pas valable dans ce train.','Elle a accepté la différence de 10 centimes en liquide.'],1,'Elle a expliqué que le billet n’était pas valable dans ce train.'],
-['Avec son billet « petit prix », Julien avait le droit de prendre n’importe quel train de la journée.',['Vrai','Faux'],1,'Les billets « petit prix » sont valables seulement à l’horaire indiqué.'],
-['Qu’a fait la contrôleuse quand Julien a refusé de payer tout de suite ?',['Elle a augmenté le montant de l’amende à 100 € par personne.','Elle lui a donné un simple avertissement oral.','Elle a annulé l’amende.'],0,'L’amende est montée à 100 € par personne.'],
-['Julien a donné sa carte d’identité immédiatement à la contrôleuse.',['Vrai','Faux'],1,'Il a refusé de donner ses papiers car il ne voulait pas coopérer.'],
-['Que décide de faire la contrôleuse face au refus de Julien ?',['Elle abandonne la procédure.','Elle baisse le prix de l’amende.','Elle appelle la police.'],2,'Elle appelle la police.'],
-['Qui attendait Julien sur le quai à la descente du train ?',['Des agents de la sûreté de la SNCF.','Des journalistes.','Des membres de sa famille.'],0,'Des agents de la sûreté de la SNCF l’attendaient.'],
-['La police nationale est venue plus tard pour vérifier l’identité de Julien.',['Vrai','Faux'],0,'Cinq agents de la police nationale sont arrivés après 45 minutes.'],
-['Quelle est la conséquence de cet incident pour Julien ?',['Il a été emmené directement en prison.','Il a manqué son train pour rentrer à Paris.','Il a dû rentrer chez lui à pied.'],1,'Il a manqué son train pour rentrer à Paris.'],
-['Selon la SNCF, l’agente n’a pas respecté la procédure officielle.',['Vrai','Faux'],1,'La SNCF affirme qu’elle a correctement appliqué le règlement.'],
-['Quel autre reproche la SNCF fait-elle à Julien ?',['D’avoir cassé du matériel dans le train.','D’avoir voyagé sans aucun titre de transport.','D’avoir insulté la contrôleuse.'],2,'La SNCF lui reproche d’avoir insulté la contrôleuse.'],
-['Julien reconnaît avoir insulté la contrôleuse.',['Vrai','Faux'],1,'Il conteste fermement ces accusations.'],
-['Que fait Julien pour se défendre face à cette amende ?',['Il engage un avocat.','Il écrit une lettre au maire.','Il décide de ne plus jamais voyager.'],0,'Il engage un avocat.'],
-['Julien montre son téléphone portable pour prouver qu’il est un client très fidèle.',['Vrai','Faux'],0,'Il montre ses nombreux billets achetés dans l’application.'],
-['Combien d’argent Julien dépense-t-il environ par an à la SNCF ?',['1 000 €','4 000 €','500 €'],1,'Il dépense environ 4 000 € par an.']];
-const matchData=[['un fraudeur','Une personne qui voyage sans payer ou sans billet valable.'],['un client fidèle','Une personne qui utilise souvent le même service.'],['un contrôleur','La personne qui vérifie les billets dans le train.'],['un quai','L’espace de la gare où les voyageurs attendent le train.'],['une amende majorée','Une amende dont le montant est devenu plus élevé.'],['un billet valide','Un billet qui est correct pour ce train et cet horaire.']];
-const fillData=[['On ne doit pas ______ quelqu’un à cause de son apparence.','cataloguer une personne'],['Je dois ______ quand je prends le train.','dépenser de l’argent'],['Le contrôleur peut ______ un voyageur qui ne respecte pas les règles.','verbaliser'],['Si tu ne respectes pas le règlement, tu peux ______.','être sanctionné(e)'],['Il est plus facile de résoudre un problème quand on accepte d’______ .','être coopératif']];
-const vocabulary=[['un agent de la SNCF','Une personne qui travaille pour les trains SNCF.'],['un agent de police','Une personne qui travaille pour la police.'],['une amende','Une somme d’argent à payer après une infraction.'],['être coopératif','Accepter d’aider et de suivre les règles.'],['dépenser de l’argent','Utiliser son argent pour acheter ou payer quelque chose.'],['un billet (de train) valide','Un billet correct pour le train choisi.'],['cataloguer une personne','Mettre une personne dans une catégorie, souvent trop vite.'],['c’est hallucinant','C’est très surprenant et difficile à croire.'],['c’est injuste','Ce n’est pas juste, ce n’est pas équitable.'],['c’est scandaleux','C’est choquant et inacceptable.'],['un client fidèle','Un client qui utilise souvent le même service.'],['un contrôleur (de train)','La personne qui contrôle les billets dans le train.'],['être en règle','Respecter les règles et avoir les documents nécessaires.'],['un fraudeur','Une personne qui ne respecte pas une règle pour gagner quelque chose.'],['proférer des insultes','Dire des paroles blessantes ou grossières.'],['être majoré','Devenir plus cher, augmenter.'],['un procès-verbal','Un document officiel qui décrit une infraction.'],['un quai','L’endroit de la gare où l’on attend le train.'],['être sanctionné(e)','Recevoir une punition après une faute.'],['un ticket petit prix','Un billet moins cher, souvent valable à une heure précise.'],['verbaliser','Donner une amende officielle.']];
-let points=0, done=new Set(), chosen=[];
-function updateProgress(){document.getElementById('score').textContent=`⭐ ${points} XP`;document.getElementById('progressText').textContent=`${done.size} / 31`;document.getElementById('progressBar').style.width=`${done.size/31*100}%`;}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.panel).classList.add('active')});
-document.querySelectorAll('.subtab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.subtab,.subpanel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.game).classList.add('active')});
-function renderQuestion(){let box=document.getElementById('quizBox');box.innerHTML=chosen.map((bankIndex,seriesIndex)=>{let q=quizBank[bankIndex];return `<article class="card" style="margin:18px 0;padding:20px"><p class="question-number">Question ${seriesIndex+1} sur 10</p><p class="question-text">${q[0]}</p><div class="answers">${q[1].map((a,i)=>`<button class="answer" data-question="${bankIndex}" data-i="${i}">${String.fromCharCode(65+i)}) ${a}</button>`).join('')}</div><p class="feedback"></p></article>`}).join('');box.querySelectorAll('.answer').forEach(b=>b.onclick=()=>answerQuestion(+b.dataset.i,+b.dataset.question,b.closest('article')));}
-function answerQuestion(i,bankIndex,card){if(card.dataset.answered)return;card.dataset.answered='true';let q=quizBank[bankIndex],all=card.querySelectorAll('.answer'),good=i===q[2];all.forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add('correct');else if(n===i)b.classList.add('wrong')});let f=card.querySelector('.feedback');f.className='feedback '+(good?'good':'bad');f.textContent=(good?'✓ Bonne réponse ! ':'✗ Pas tout à fait. ')+q[3];if(good&&!done.has('q'+bankIndex)){points++;done.add('q'+bankIndex);updateProgress()}}
-function newQuiz(){chosen=quizBank.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,10).sort((a,b)=>a-b);renderQuestion();}
-document.getElementById('newQuestions').onclick=newQuiz;
-function shuffled(a){return [...a].sort(()=>Math.random()-.5)}
-function buildGames(){let words=shuffled(matchData.map(x=>x[0]));document.getElementById('matching').innerHTML=matchData.map((x,i)=>`<div class="match-item" id="m${i}"><strong>Définition</strong><span>${x[1]}</span><select><option value="">Choisis le mot correct…</option>${words.map(w=>`<option value="${w}">${w}</option>`).join('')}</select></div>`).join('');let opts=shuffled(fillData.map(x=>x[1]));document.getElementById('fills').innerHTML=fillData.map((x,i)=>`<div class="fill">${x[0].replace('______',`<select id="f${i}"><option value="">Choisis…</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`)}</div>`).join('');document.getElementById('words').innerHTML=vocabulary.sort((a,b)=>a[0].localeCompare(b[0],'fr')).map((w,i)=>`<article class="word"><b>${w[0]}</b><button class="speak" title="Écouter ${w[0]}" data-word="${w[0]}">🔊</button><span>${w[1]}</span></article>`).join('');document.querySelectorAll('.speak').forEach(b=>b.onclick=()=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(b.dataset.word);u.lang='fr-FR';speechSynthesis.speak(u)});}
-function scoreGame(kind,total,selector,getCorrect){let n=0;document.querySelectorAll(selector).forEach((el,i)=>{let ok=getCorrect(el,i);el.classList.remove('ok','no');el.classList.add(ok?'ok':'no');if(ok){n++;let key=kind+i;if(!done.has(key)){points++;done.add(key)}}});updateProgress();return n}
-document.getElementById('checkMatch').onclick=()=>{let n=scoreGame('m',6,'.match-item',(el,i)=>el.querySelector('select').value===matchData[i][0]);let f=document.getElementById('matchFeedback');f.className='feedback '+(n===6?'good':'bad');f.textContent=n===6?'Parfait ! Tu as trouvé tous les mots.':`${n}/6 bonnes réponses. Les cases rouges indiquent les réponses à revoir.`};
-document.getElementById('checkFills').onclick=()=>{let n=scoreGame('f',5,'.fill',(el,i)=>el.querySelector('select').value===fillData[i][1]);let f=document.getElementById('fillFeedback');f.className='feedback '+(n===5?'good':'bad');f.textContent=n===5?'Excellent ! Toutes les phrases sont correctes.':`${n}/5 bonnes réponses. Essaie encore : tu peux modifier tes choix.`};
-function renderRanking(){let scores=JSON.parse(localStorage.getItem('cedricSncfScores')||'[]').sort((a,b)=>b.score-a.score).slice(0,10);document.getElementById('ranking').innerHTML=scores.length?scores.map(s=>`<li><b>${s.name.replace(/[<>]/g,'')}</b> — ${s.score} pts</li>`).join(''):'<li>Sois le ou la première à entrer dans le classement !</li>'}
-document.getElementById('saveScore').onclick=()=>{let inp=document.getElementById('playerName'),name=inp.value.trim();if(!name){inp.focus();return}let scores=JSON.parse(localStorage.getItem('cedricSncfScores')||'[]');scores.push({name,score:points});localStorage.setItem('cedricSncfScores',JSON.stringify(scores));inp.value='';renderRanking()};
-buildGames();newQuiz();renderRanking();updateProgress();
-</script>
+
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="brand-line">
+          <h1 class="brand">French with Cédric</h1>
+          <span class="level">A2-B1</span>
+        </div>
+        <p class="sub">Je comprends une vidéo : Julien a reçu une amende de la SNCF</p>
+      </div>
+      <section class="progress-wrap" aria-label="Progression">
+        <div class="stats">
+          <span id="score">⭐ 0 XP</span>
+          <span id="progressText">0 / 31</span>
+        </div>
+        <div class="bar"><span id="progressBar"></span></div>
+      </section>
+    </div>
+
+    <!-- Navigation à 5 onglets renumérotés avec icônes harmonisées -->
+    <div class="tabs-container">
+      <nav class="tabs" aria-label="Navigation de l'activité">
+        <button class="tab active" data-panel="video">
+          <span class="icon" aria-hidden="true">▶</span>1. Vidéo
+        </button>
+        <button class="tab" data-panel="dialogue">
+          <span class="icon" aria-hidden="true">💬</span>2. Dialogue
+        </button>
+        <button class="tab" data-panel="quiz">
+          <span class="icon" aria-hidden="true">❓</span>3. Compréhension
+        </button>
+        <button class="tab" data-panel="games">
+          <span class="icon" aria-hidden="true">🎮</span>4. Jeux &amp; Vocabulaire
+        </button>
+        <button class="tab" data-panel="debate">
+          <span class="icon" aria-hidden="true">💡</span>5. Aller plus loin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="video" class="panel active">
+      <article class="card">
+        <h2>▶ Reportage : l'histoire de Julien dans le train</h2>
+        <p>Regarde attentivement la vidéo. Prends des notes sur le billet, l'amende et la réaction de Julien.</p>
+        <div class="video-wrapper">
+          <iframe class="video" src="https://www.youtube.com/embed/Fa3HzWMLiQE?rel=0&amp;modestbranding=1" title="La mésaventure de Julien dans le train" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <a class="youtube-link" target="_blank" rel="noopener" href="https://youtu.be/Fa3HzWMLiQE?si=7m6zS6FE1mp1BnsK">
+          🔗 Ouvrir la vidéo directement sur YouTube ↗
+        </a>
+      </article>
+    </section>
+
+    <section id="dialogue" class="panel">
+      <article class="card">
+        <h2>💬 Retranscription du dialogue</h2>
+        <p>Lis la retranscription exacte du reportage ci-dessous. Tu peux activer le surlignage du lexique pour repérer les mots de vocabulaire importants.</p>
+        
+        <div class="dialogue-toolbar">
+          <button id="toggleLexiconBtn" class="highlight-toggle-btn">
+            ✨ Surligner le lexique FLE
+          </button>
+        </div>
+
+        <div class="transcript-box" id="transcriptContainer">
+          <div class="speaker-block julien">
+            <span class="speaker-tag">Julien</span>
+            <p class="transcript-text">C’est impensable d’appliquer une règle aussi durement pour 10 centimes. On est en train de parler de 10 centimes. J’ai été catalogué comme si j’étais un fraudeur alors que je suis titulaire d’un billet que j’ai payé 274 € et que je suis un client fidèle, et pour 10 centimes, ils m’ont pris la tête. Voilà, donc c’est injuste.</p>
+          </div>
+
+          <div class="speaker-block journaliste">
+            <span class="speaker-tag">Journaliste</span>
+            <p class="transcript-text">Lundi dernier, alors qu’il rentrait d’un séjour dans le bassin d’Arcachon avec sa compagne jusqu’à Paris, Julien arrive un peu en avance à la gare et monte dans le TER de 19h52 entre Biganos et Bordeaux, affiché au prix de 5,10 €, au lieu de prendre le TER qu’il avait réservé à 19h55 au prix de 5 €. Résultat, le couple a été verbalisé par la contrôleuse pour cette différence de 10 centimes.</p>
+          </div>
+
+          <div class="speaker-block julien">
+            <span class="speaker-tag">Julien</span>
+            <p class="transcript-text">Elle me dit : « Non, non, c’est bon. Par contre, votre billet, il est pas valide parce que vous avez pris le train de 19h52 au lieu de… et votre billet c’est 19h55. » Je dis : « Ben c’est pas grave puisque je peux prendre un TER sur toute la journée. » Et immédiatement elle me dit : « Non, là vous êtes verbalisable, c’est un billet petit prix et c’est mentionné que vous n’avez le droit de le prendre que à l’horaire indiqué. » Immédiatement, elle m’a dit : « Donc là, je vais devoir vous verbaliser. » Elle a pris sa tablette. Elle a commencé à me dresser un procès-verbal. Donc là, je me suis dit : « Mais là, vous allez pas nous verbaliser ? » Elle m’a dit : « Ben si, vous êtes pas en règle, je suis désolée, euh comment vous souhaitez payer ? » Je dis : « Non mais attendez, là moi je paye rien du tout hein. C’est clair. » Elle m’a dit : « Ben du coup ça va être majoré à 100 € et vous êtes deux donc ça fera 200. » Elle me parlait exactement comme ça. J’ai refusé immédiatement de lui donner ma carte d’identité parce que je voyais que je faisais face à un mur. J’avais pas du tout envie d’être coopératif. Donc je dis : « Non non, je vous donne rien du tout. » Elle m’a dit : « Ben dans ce cas-là, je vais appeler la police. » Je dis : « Ben, appelez la police si vous voulez. » Le TER s’est garé, je suis descendu sur le quai, et quand que je suis descendu, immédiatement il y avait cinq agents de la SNCF sûreté qui m’attendants. Gilets pare-balles, armes. Ils m’ont mis comme ça sur un poteau. J’ai posé mon sac. Voilà. Et ils étaient là. Ils ont attendu, et puis au bout de 45 minutes, cinq agent de la police nationale qui sont venus. Ils sont venus vérifier mes papiers. Après, ils m’ont laissé repartir. Voilà. Mais c’était trop tard, je n’avais plus de trains pour Paris. J’ai vraiment l’impression de n’avoir rien fait de trop grave. Donc, pour qu’il y ait 10 personnes qui arrivent sur moi comme ça, comme si j’étais un délinquant, j’ai pas trop aimé.</p>
+          </div>
+
+          <div class="speaker-block journaliste">
+            <span class="speaker-tag">Journaliste</span>
+            <p class="transcript-text">De son côté, SNCF Voyageurs répond : « Notre agent a appliqué la procédure en verbalisant le voyageur pour titre de transport non valide malgré la faible différence de prix relevée ici. » Julien écope aussi d’un procès-verbal pour outrage à agent après avoir refusé de collaborer avec la contrôleuse. La SNCF affirme que des insultes ont été proférées à l’encontre de cette agence.</p>
+          </div>
+
+          <div class="speaker-block julien">
+            <span class="speaker-tag">Julien</span>
+            <p class="transcript-text">C’est n’importe quoi. C’est complètement hallucinant. Surtout que l’outrage, je le conteste.</p>
+          </div>
+
+          <div class="speaker-block journaliste">
+            <span class="speaker-tag">Journaliste</span>
+            <p class="transcript-text">Julien encourt jusqu’à 7000 € d’amende. Il a appel à un avocat.</p>
+          </div>
+
+          <div class="speaker-block julien">
+            <span class="speaker-tag">Julien</span>
+            <p class="transcript-text">Si je vais dans mon application et que je montre tous les billets, vous allez voir que des billets, il y en a un sacré paquet. Voilà, des billets, je peux scroller comme ça indéfiniment. Je fais environ 30 allers-retours par an depuis 9 ans. Ça a ajouté, si vous voulez, au sentiment d’injustice. C’est complètement hallucinant d’être sanctionné comme ça pour 10 centimes, pour 3 minutes, et d’autant plus que je suis un client fidèle de la SNCF. Je dépense 4000 € par an depuis 9 ans. C’est quand même scandaleux de me traiter comme ça.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="quiz" class="panel">
+      <article class="card">
+        <div class="game-head">
+          <div>
+            <h2>❓ Questionnaire de compréhension</h2>
+            <p>10 questions sont sélectionnées parmi la banque de 20.</p>
+          </div>
+          <button id="newQuestions" class="button">🔄 Nouvelle série</button>
+        </div>
+        <p class="note">Toutes les questions de la série sont visibles. Le feedback apparaît juste après chaque réponse.</p>
+        <div id="quizBox"></div>
+      </article>
+    </section>
+
+    <section id="games" class="panel">
+      <div class="card">
+        <div class="game-head">
+          <div>
+            <h2>🎮 Espace jeux</h2>
+            <p>Choisis une activité pour valider ton vocabulaire.</p>
+          </div>
+          <div class="subtabs">
+            <button class="subtab active" data-game="match">1. Définitions</button>
+            <button class="subtab" data-game="fill">2. Phrases</button>
+            <button class="subtab" data-game="audio">3. Révisions</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="match" class="subpanel active">
+        <article class="card">
+          <h2>Jeu 1 — Le mot correct</h2>
+          <p>Lis la définition, puis choisis le mot correct dans la liste.</p>
+          <div id="matching" class="game-grid"></div>
+          <button id="checkMatch" class="button">Vérifier mes réponses</button>
+          <p id="matchFeedback" class="feedback"></p>
+        </article>
+      </div>
+
+      <div id="fill" class="subpanel">
+        <article class="card">
+          <h2>Jeu 2 — Le mot juste</h2>
+          <p>Complète chaque phrase avec le bon mot.</p>
+          <div id="fills"></div>
+          <button id="checkFills" class="button">Vérifier mes phrases</button>
+          <p id="fillFeedback" class="feedback"></p>
+        </article>
+      </div>
+
+      <div id="audio" class="subpanel">
+        <article class="card">
+          <h2>Jeu 3 — Le dictionnaire sonore</h2>
+          <p>Appuie sur 🔊 pour écouter chaque mot. Lis les définitions et répète à voix haute !</p>
+          <div id="words" class="word-list"></div>
+        </article>
+
+        <article class="card">
+          <h2>Classement de la mission</h2>
+          <p>À la fin des jeux, ajoute ton prénom pour enregistrer ton score sur cet appareil.</p>
+          <div class="rank-row">
+            <input id="playerName" maxlength="24" placeholder="Ton prénom">
+            <button id="saveScore" class="button">Ajouter au classement</button>
+          </div>
+          <ol id="ranking" class="ranking"></ol>
+        </article>
+      </div>
+    </section>
+
+    <section id="debate" class="panel">
+      <article class="card">
+        <h2>💡 Activité d'expression &amp; réflexion</h2>
+        <p class="note">Réponds aux questions dans les commentaires pour nous partager ton expérience !</p>
+        <ol class="debate">
+          <li>Qu'est-ce que tu penses de l'anecdote de Julien ? A-t-il mal agi ? Pourquoi ?</li>
+          <li>Selon toi, la sanction est-elle sévère ? Explique ton opinion.</li>
+          <li>Et toi, est-ce que tu as déjà eu une amende dans un transport en commun ? Explique ta réponse.</li>
+          <li>Selon toi, doit-on toujours sanctionner les personnes qui fraudent ? Pourquoi ?</li>
+          <li>Et dans ton pays, comment ça se passe avec les fraudeurs ? Y a-t-il des sanctions ?</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-left">© French with Cédric - Tous droits réservés</div>
+    <div class="footer-right">Activité pour allophone - A2-B1</div>
+  </footer>
+
+  <script>
+    // Banque de questions pour le questionnaire de compréhension
+    const quizBank = [
+      ['Julien trouve que la décision de la SNCF est juste.', ['Vrai', 'Faux'], 1, 'Il trouve cette décision totalement injuste.'],
+      ['Pourquoi Julien est-il mécontent au début de la vidéo ?', ['Son train a eu beaucoup de retard.', 'Il a perdu son billet de train.', 'Il a reçu une amende à cause d’une différence de 10 centimes.'], 2, 'Il reçoit une amende à cause de 10 centimes de différence.'],
+      ['Julien prend très régulièrement le train.', ['Vrai', 'Faux'], 0, 'Il fait environ 30 allers-retours par an depuis 9 ans.'],
+      ['D’où revenait Julien avec sa compagne ?', ['Du bassin d’Arcachon.', 'De la ville de Lyon.', 'De la ville de Paris.'], 0, 'Ils revenaient du bassin d’Arcachon.'],
+      ['Pourquoi Julien est-il monté dans le train de 19h52 ?', ['Parce que son train habituel était annulé.', 'Parce qu’il était en retard pour son rendez-vous.', 'Parce qu’il était arrivé en avance à la gare.'], 2, 'Il était arrivé en avance à la gare.'],
+      ['Le billet acheté par Julien coûtait 5 € et le train qu’il a pris coûtait 5,10 €.', ['Vrai', 'Faux'], 0, 'Oui : 5 € pour le billet acheté contre 5,10 € pour le train emprunté.'],
+      ['Quelle a été la réaction de la contrôleuse dans le train ?', ['Elle lui a offert un nouveau billet gratuit.', 'Elle a dit que le billet n’était pas valable dans ce train.', 'Elle a accepté la différence de 10 centimes en liquide.'], 1, 'Elle a expliqué que le billet n’était pas valable dans ce train.'],
+      ['Avec son billet « petit prix », Julien avait le droit de prendre n’importe quel train de la journée.', ['Vrai', 'Faux'], 1, 'Les billets « petit prix » sont valables seulement à l’horaire indiqué.'],
+      ['Qu’a fait la contrôleuse quand Julien a refusé de payer tout de suite ?', ['Elle a augmenté le montant de l’amende à 100 € par personne.', 'Elle lui a donné un simple avertissement oral.', 'Elle a annulé l’amende.'], 0, 'L’amende est montée à 100 € par personne.'],
+      ['Julien a donné sa carte d’identité immédiatement à la contrôleuse.', ['Vrai', 'Faux'], 1, 'Il a refusé de donner ses papiers car il ne voulait pas coopérer.'],
+      ['Que décide de faire la contrôleuse face au refus de Julien ?', ['Elle abandonne la procédure.', 'Elle baisse le prix de l’amende.', 'Elle appelle la police.'], 2, 'Elle appelle la police.'],
+      ['Qui attendait Julien sur le quai à la descente du train ?', ['Des agents de la sûreté de la SNCF.', 'Des journalistes.', 'Des membres de sa famille.'], 0, 'Des agents de la sûreté de la SNCF l’attendaient.'],
+      ['La police nationale est venue plus tard pour vérifier l’identité de Julien.', ['Vrai', 'Faux'], 0, 'Cinq agents de la police nationale sont arrivés après 45 minutes.'],
+      ['Quelle est la conséquence de cet incident pour Julien ?', ['Il a été emmené directement en prison.', 'Il a manqué son train pour rentrer à Paris.', 'Il a dû rentrer chez lui à pied.'], 1, 'Il a manqué son train pour rentrer à Paris.'],
+      ['Selon la SNCF, l’agente n’a pas respecté la procédure officielle.', ['Vrai', 'Faux'], 1, 'La SNCF affirme qu’elle a correctement appliqué le règlement.'],
+      ['Quel autre reproche la SNCF fait-elle à Julien ?', ['D’avoir cassé du matériel dans le train.', 'D’avoir voyagé sans aucun titre de transport.', 'D’avoir insulté la contrôleuse.'], 2, 'La SNCF lui reproche d’avoir insulté la contrôleuse.'],
+      ['Julien reconnaît avoir insulté la contrôleuse.', ['Vrai', 'Faux'], 1, 'Il conteste fermement ces accusations.'],
+      ['Que fait Julien pour se défendre face à cette amende ?', ['Il engage un avocat.', 'Il écrit une lettre au maire.', 'Il décide de ne plus jamais voyager.'], 0, 'Il engage un avocat.'],
+      ['Julien montre son téléphone portable pour prouver qu’il est un client très fidèle.', ['Vrai', 'Faux'], 0, 'Il montre ses nombreux billets achetés dans l’application.'],
+      ['Combien d’argent Julien dépense-t-il environ par an à la SNCF ?', ['1 000 €', '4 000 €', '500 €'], 1, 'Il dépense environ 4 000 € par an.']
+    ];
+
+    const matchData = [
+      ['un fraudeur', 'Une personne qui voyage sans payer ou sans billet valable.'],
+      ['un client fidèle', 'Une personne qui utilise souvent le même service.'],
+      ['un contrôleur', 'La personne qui vérifie les billets dans le train.'],
+      ['un quai', 'L’espace de la gare où les voyageurs attendent le train.'],
+      ['une amende majorée', 'Une amende dont le montant est devenu plus élevé.'],
+      ['un billet valide', 'Un billet qui est correct pour ce train et cet horaire.']
+    ];
+
+    const fillData = [
+      ['On ne doit pas ______ quelqu’un à cause de son apparence.', 'cataloguer une personne'],
+      ['Je dois ______ quand je prends le train.', 'dépenser de l’argent'],
+      ['Le contrôleur peut ______ un voyageur qui ne respecte pas les règles.', 'verbaliser'],
+      ['Si tu ne respectes pas le règlement, tu peux ______.', 'être sanctionné(e)'],
+      ['Il est plus facile de résoudre un problème quand on accepte d’______ .', 'être coopératif']
+    ];
+
+    const vocabulary = [
+      ['un agent de la SNCF', 'Une personne qui travaille pour les trains SNCF.'],
+      ['un agent de police', 'Une personne qui travaille pour la police.'],
+      ['une amende', 'Une somme d’argent à payer après une infraction.'],
+      ['être coopératif', 'Accepter d’aider et de suivre les règles.'],
+      ['dépenser de l’argent', 'Utiliser son argent pour acheter ou payer quelque chose.'],
+      ['un billet (de train) valide', 'Un billet correct pour le train choisi.'],
+      ['cataloguer une personne', 'Mettre une personne dans acquisition une catégorie, souvent trop vite.'],
+      ['c’est hallucinant', 'C’est très surprenant et difficile à croire.'],
+      ['c’est injuste', 'Ce n’est pas juste, ce n’est pas équitable.'],
+      ['c’est scandaleux', 'C’est choquant et inacceptable.'],
+      ['un client fidèle', 'Un client qui utilise souvent le même service.'],
+      ['un contrôleur (de train)', 'La personne qui contrôle les billets dans le train.'],
+      ['être en règle', 'Respecter les règles et avoir les documents nécessaires.'],
+      ['un fraudeur', 'Une personne qui ne respecte pas une règle pour gagner quelque شيء.'],
+      ['proférer des insultes', 'Dire des paroles blessantes ou grossières.'],
+      ['être majoré', 'Devenir plus cher, augmenter.'],
+      ['un procès-verbal', 'Un document officiel qui décrit une infraction.'],
+      ['un quai', 'L’endroit de la gare où l’on attend le train.'],
+      ['être sanctionné(e)', 'Recevoir une punition après une faute.'],
+      ['un ticket petit prix', 'Un billet moins cher, souvent valable à une heure précise.'],
+      ['verbaliser', 'Donner une amende officielle.']
+    ];
+
+    // Mots clés à surligner dans la retranscription du dialogue
+    const lexiconPatterns = [
+      'catalogué', 'fraudeur', 'client fidèle', 'injuste', 'verbalisé',
+      'contrôleuse', 'pas valide', 'valide', 'verbalisable', 'petit prix',
+      'verbaliser', 'procès-verbal', 'pas en règle', 'majoré', 'coopératif',
+      'police', 'quai', 'agents de la SNCF', 'sûreté', 'police nationale',
+      'non valide', 'outrage à agent', 'insultes', 'proférées', 'hallucinant',
+      'outrage', 'amende', 'avocat', 'injustice', 'sanctionné', 'scandaleux'
+    ];
+
+    let points = 0;
+    let done = new Set();
+    let chosen = [];
+    let isLexiconHighlighted = false;
+
+    // Mise à jour de la barre de progression
+    function updateProgress() {
+      document.getElementById('score').textContent = `⭐ ${points} XP`;
+      document.getElementById('progressText').textContent = `${done.size} / 31`;
+      document.getElementById('progressBar').style.width = `${(done.size / 31) * 100}%`;
+    }
+
+    // Gestion de la navigation par onglets principaux
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab, .panel').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.panel).classList.add('active');
+      };
+    });
+
+    // Gestion des sous-onglets dans l'espace jeux
+    document.querySelectorAll('.subtab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.subtab, .subpanel').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.game).classList.add('active');
+      };
+    });
+
+    const originalParagraphs = [];
+    document.querySelectorAll('#transcriptContainer .transcript-text').forEach((p, index) => {
+      originalParagraphs[index] = p.innerHTML;
+    });
+
+    function toggleLexiconHighlight() {
+      const toggleBtn = document.getElementById('toggleLexiconBtn');
+      const paragraphs = document.querySelectorAll('#transcriptContainer .transcript-text');
+
+      if (!isLexiconHighlighted) {
+        // Appliquer le surlignage
+        paragraphs.forEach(p => {
+          let text = p.innerHTML;
+          // Trier les termes par longueur décroissante pour éviter des remplacements imbriqués
+          const sortedTerms = [...lexiconPatterns].sort((a, b) => b.length - a.length);
+          
+          sortedTerms.forEach(term => {
+            const regex = new RegExp(`\\b(${term})\\b`, 'gi');
+            text = text.replace(regex, '<mark class="lexicon-term" title="Mot du lexique FLE">$1</mark>');
+          });
+          p.innerHTML = text;
+        });
+
+        toggleBtn.classList.add('active-highlight');
+        toggleBtn.innerHTML = '✨ Masquer le lexique';
+        isLexiconHighlighted = true;
+      } else {
+        // Restaurer le texte original
+        paragraphs.forEach((p, index) => {
+          p.innerHTML = originalParagraphs[index];
+        });
+
+        toggleBtn.classList.remove('active-highlight');
+        toggleBtn.innerHTML = '✨ Surligner le lexique FLE';
+        isLexiconHighlighted = false;
+      }
+    }
+
+    document.getElementById('toggleLexiconBtn').onclick = toggleLexiconHighlight;
+
+    function renderQuestion() {
+      let box = document.getElementById('quizBox');
+      box.innerHTML = chosen.map((bankIndex, seriesIndex) => {
+        let q = quizBank[bankIndex];
+        return `
+          <article class="card" style="margin:18px 0; padding:20px;">
+            <p class="question-number">Question ${seriesIndex + 1} sur 10</p>
+            <p class="question-text">${q[0]}</p>
+            <div class="answers">
+              ${q[1].map((a, i) => `<button class="answer" data-question="${bankIndex}" data-i="${i}">${String.fromCharCode(65 + i)}) ${a}</button>`).join('')}
+            </div>
+            <p class="feedback"></p>
+          </article>
+        `;
+      }).join('');
+
+      box.querySelectorAll('.answer').forEach(b => {
+        b.onclick = () => answerQuestion(+b.dataset.i, +b.dataset.question, b.closest('article'));
+      });
+    }
+
+    function answerQuestion(i, bankIndex, card) {
+      if (card.dataset.answered) return;
+      card.dataset.answered = 'true';
+
+      let q = quizBank[bankIndex];
+      let all = card.querySelectorAll('.answer');
+      let good = (i === q[2]);
+
+      all.forEach((b, n) => {
+        b.disabled = true;
+        if (n === q[2]) b.classList.add('correct');
+        else if (n === i) b.classList.add('wrong');
+      });
+
+      let f = card.querySelector('.feedback');
+      f.className = 'feedback ' + (good ? 'good' : 'bad');
+      f.textContent = (good ? '✓ Bonne réponse ! ' : '✗ Pas tout à fait. ') + q[3];
+
+      if (good && !done.has('q' + bankIndex)) {
+        points++;
+        done.add('q' + bankIndex);
+        updateProgress();
+      }
+    }
+
+    function newQuiz() {
+      chosen = quizBank.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, 10).sort((a, b) => a - b);
+      renderQuestion();
+    }
+
+    document.getElementById('newQuestions').onclick = newQuiz;
+
+    function shuffled(a) {
+      return [...a].sort(() => Math.random() - 0.5);
+    }
+
+    function buildGames() {
+      let words = shuffled(matchData.map(x => x[0]));
+      document.getElementById('matching').innerHTML = matchData.map((x, i) => `
+        <div class="match-item" id="m${i}">
+          <strong>Définition</strong>
+          <span>${x[1]}</span>
+          <select><option value="">Choisis le mot correct…</option>${words.map(w => `<option value="${w}">${w}</option>`).join('')}</select>
+        </div>
+      `).join('');
+
+      let opts = shuffled(fillData.map(x => x[1]));
+      document.getElementById('fills').innerHTML = fillData.map((x, i) => `
+        <div class="fill">
+          ${x[0].replace('______', `<select id="f${i}"><option value="">Choisis…</option>${opts.map(o => `<option>${o}</option>`).join('')}</select>`)}
+        </div>
+      `).join('');
+
+      document.getElementById('words').innerHTML = vocabulary.sort((a, b) => a[0].localeCompare(b[0], 'fr')).map((w) => `
+        <article class="word">
+          <b>${w[0]}</b>
+          <button class="speak" title="Écouter ${w[0]}" data-word="${w[0]}">🔊</button>
+          <span>${w[1]}</span>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.speak').forEach(b => {
+        b.onclick = () => {
+          speechSynthesis.cancel();
+          let u = new SpeechSynthesisUtterance(b.dataset.word);
+          u.lang = 'fr-FR';
+          speechSynthesis.speak(u);
+        };
+      });
+    }
+
+    function scoreGame(kind, selector, getCorrect) {
+      let n = 0;
+      document.querySelectorAll(selector).forEach((el, i) => {
+        let ok = getCorrect(el, i);
+        el.classList.remove('ok', 'no');
+        el.classList.add(ok ? 'ok' : 'no');
+        if (ok) {
+          n++;
+          let key = kind + i;
+          if (!done.has(key)) {
+            points++;
+            done.add(key);
+          }
+        }
+      });
+      updateProgress();
+      return n;
+    }
+
+    document.getElementById('checkMatch').onclick = () => {
+      let n = scoreGame('m', '.match-item', (el, i) => el.querySelector('select').value === matchData[i][0]);
+      let f = document.getElementById('matchFeedback');
+      f.className = 'feedback ' + (n === 6 ? 'good' : 'bad');
+      f.textContent = n === 6 ? 'Parfait ! Tu as trouvé tous les mots.' : `${n}/6 bonnes réponses. Les cases rouges indiquent les réponses à revoir.`;
+    };
+
+    document.getElementById('checkFills').onclick = () => {
+      let n = scoreGame('f', '.fill', (el, i) => el.querySelector('select').value === fillData[i][1]);
+      let f = document.getElementById('fillFeedback');
+      f.className = 'feedback ' + (n === 5 ? 'good' : 'bad');
+      f.textContent = n === 5 ? 'Excellent ! Toutes les phrases sont correctes.' : `${n}/5 bonnes réponses. Essaie encore : tu peux modifier tes choix.`;
+    };
+
+    function renderRanking() {
+      let scores = JSON.parse(localStorage.getItem('cedricSncfScores') || '[]').sort((a, b) => b.score - a.score).slice(0, 10);
+      document.getElementById('ranking').innerHTML = scores.length
+        ? scores.map(s => `<li><b>${s.name.replace(/[<>]/g, '')}</b> — ${s.score} pts</li>`).join('')
+        : '<li>Sois le ou la première à entrer dans le classement !</li>';
+    }
+
+    document.getElementById('saveScore').onclick = () => {
+      let inp = document.getElementById('playerName');
+      let name = inp.value.trim();
+      if (!name) {
+        inp.focus();
+        return;
+      }
+      let scores = JSON.parse(localStorage.getItem('cedricSncfScores') || '[]');
+      scores.push({ name, score: points });
+      localStorage.setItem('cedricSncfScores', JSON.stringify(scores));
+      inp.value = '';
+      renderRanking();
+    };
+
+    // Initialisation
+    buildGames();
+    newQuiz();
+    renderRanking();
+    updateProgress();
+  </script>
 </body>
 </html>
